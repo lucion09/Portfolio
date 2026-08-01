@@ -1,0 +1,48 @@
+@import "tailwindcss";
+@variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-navy-700: #1C2E63;
+  --color-navy-800: #111D4A;
+  --color-navy-900: #0A1128;
+  --color-cyan-400: #22d3ee;
+  --color-cyan-500: #06b6d4;
+  --color-lime-400: #a3e635;
+  --color-lime-500: #84cc16;
+  --font-sans: 'Outfit', sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-slate-200 dark:bg-navy-900 text-slate-800 dark:text-slate-200 antialiased selection:bg-cyan-500/30 selection:text-cyan-200 transition-colors duration-300;
+  }
+}
+
+@layer utilities {
+  .glass-card {
+    @apply bg-slate-800 dark:bg-slate-800 backdrop-blur-md border border-slate-700 dark:border-white/5 shadow-xl transition-all duration-300;
+    will-change: transform, opacity, box-shadow;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+  }
+  
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-lime-400;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-navy-900;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-navy-700 rounded-full transition-colors duration-300;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-cyan-500/80;
+}
